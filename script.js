@@ -60,3 +60,30 @@ filterButtons.forEach(button=>{
 // Ensure the initial state matches the selected "All projects" control.
 const initiallyActive=filterButtons.find(button=>button.classList.contains('active'));
 if(initiallyActive) showProjectCategory(initiallyActive.dataset.filter,initiallyActive);
+
+// Smooth section navigation without showing # in the URL
+document.addEventListener("click", function (event) {
+    const link = event.target.closest('a[href^="#"]');
+
+    if (!link) return;
+
+    const sectionId = link.getAttribute("href").substring(1);
+    const section = document.getElementById(sectionId);
+
+    if (!section) return;
+
+    event.preventDefault();
+
+    // Scroll to the selected section
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    // Remove hash from browser address bar
+    history.replaceState(
+        null,
+        document.title,
+        window.location.pathname + window.location.search
+    );
+});
